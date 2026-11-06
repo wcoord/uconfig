@@ -35,11 +35,7 @@ Sources:
 - **Idle timeout:** 120 seconds (configured in
   modules/webui/etc/uwsd-uconfig-ui.conf)
 
-On connect, the server sends an event after 200ms: setup-required when the active
-config carries no top-level `webui` object, login-required otherwise. A device in
-the setup state has no password yet, so it also answers authenticated methods
-without a login until a config with the marker is applied (standalone only).
-
+On connect, the server sends an event after 200ms: login-required.  This sets up authentication, required for all following methods.
 
 ## Modes
 
@@ -146,7 +142,6 @@ Events are JSON-RPC notifications (no id field):
 | Event | When | Params |
 |-------|------|--------|
 | login-required | 200ms after connection, on a configured device | none |
-| setup-required | 200ms after connection, when the config has no top-level `webui` object | none |
 | rebooting | reboot accepted, before the device goes down | none |
 | factory-reset | factory-reset accepted | none |
 | upgrading | sysupgrade apply accepted | none |
